@@ -55,7 +55,6 @@ How Wanted writes (recreated from the file's UI copy; primary language is Korean
 **Root**
 - `styles.css` — global entry point (consumers link this); `@import` manifest only.
 - `readme.md` — this guide.
-- `SKILL.md` — Agent-Skills front-matter for use in Claude Code.
 
 **Tokens** (`tokens/`)
 - `fonts.css` — Pretendard JP + Wanted Sans `@import`s (CDN).
