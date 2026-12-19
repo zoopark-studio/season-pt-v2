@@ -95,7 +95,7 @@ on conflict (id) do nothing;
 ## 이미지 처리·용량·에러
 
 - 업로드 전 **클라이언트 캔버스 다운스케일**: 최대 변 ~1600px, JPEG 품질 ~0.8 (보통 200–400KB). 용량·저장비용 절감 + 서버 액션 본문 제한 회피.
-- ⚠️ **Next.js Server Action 본문 크기 제한**: 이 저장소의 Next는 학습 데이터와 다를 수 있으므로(AGENTS.md), 구현 시 설치된 Next 문서(`node_modules/next/dist/docs/`)에서 `serverActions.bodySizeLimit` 기본값과 설정법을 확인한다. 필요 시 `next.config`에서 ~10MB로 상향. 사진은 다운스케일로 충분, 인바디 PDF는 10MB 상한 안내.
+- ⚠️ **Next.js Server Action 본문 크기 제한**: 이 저장소의 Next는 학습 데이터와 다를 수 있으므로(README.md), 구현 시 설치된 Next 문서(`node_modules/next/dist/docs/`)에서 `serverActions.bodySizeLimit` 기본값과 설정법을 확인한다. 필요 시 `next.config`에서 ~10MB로 상향. 사진은 다운스케일로 충분, 인바디 PDF는 10MB 상한 안내.
 - 에러 처리: MIME/용량 사전 검증 → 토스트로 즉시 거부. Storage 업로드 실패 → 토스트. 서명 URL 실패 → 플레이스홀더.
 
 ## 테스트

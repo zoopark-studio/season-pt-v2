@@ -1,22 +1,19 @@
-# Season PT v2
+# Season PT
 
-Korean PT/Pilates studio operations app for owners, trainers, and members. The mobile app supports daily class management, member records, chat, meal/workout/body tracking, schedule-change requests, and membership operations. The desktop console supports owner-level calendar, member, revenue, request, and operations views.
+회원이 일정을 변경하면 트레이너의 수업표와 센터의 운영 일정도 함께 확인해야 합니다. 역할별 화면은 나누고, 수강권 차감과 잔액 계산은 공통 모듈로 관리합니다.
 
-## Main Surfaces
+[회원 화면](./src/app/%28app%29/m) → [트레이너 화면](./src/app/%28app%29/t) → [운영 콘솔](./src/app/console) → [차감 규칙](./src/lib/data/deduction.ts)
 
-- `/t`: trainer mobile app. Calendar, class detail, member detail, records, chat, settlement/performance, retention.
-- `/m`: member mobile app. Schedule, requests, records, meals, body composition, chat.
-- `/console`: owner desktop console. Studio overview, calendar, members, requests, revenue, finance, retention.
+## 수강권 계산 검증
 
-## Stack
+[차감 테스트](./src/lib/data/deduction.test.ts)와 [잔액 테스트](./src/lib/data/balance.test.ts)를 함께 보면 수업과 수강권이 연결되는 방식을 확인할 수 있습니다.
 
-- Next.js 16 App Router, React 19, TypeScript strict
-- Tailwind CSS v4 with project design tokens in `src/app/globals.css`
-- Supabase Auth and Database
-- Custom signed member session cookie for member login
-- Bun for local commands and tests
+```sh
+bun install
+bun test src/lib/data/deduction.test.ts src/lib/data/balance.test.ts
+```
 
-## Required Environment
+## 환경 설정
 
 Create `.env.local` with:
 
@@ -32,7 +29,7 @@ CRON_SECRET=
 
 `MEMBER_SESSION_SECRET` is required in production. `SUPABASE_SERVICE_ROLE_KEY` is server-only and must never be exposed to client components.
 
-## Local Development
+## 로컬 실행
 
 ```bash
 bun install
@@ -41,7 +38,7 @@ bun run dev
 
 Open `http://localhost:3000`.
 
-## Validation
+## 전체 검증
 
 ```bash
 bunx tsc --noEmit
@@ -49,13 +46,3 @@ bun run lint
 bun test
 bun run build
 ```
-
-For rendered UI changes, also validate with a browser screenshot or equivalent visual check. Project instructions require reading `AGENTS.md` and the local Next.js docs in `node_modules/next/dist/docs/` before changing Next.js behavior.
-
-## Key Directories
-
-- `src/app`: App Router pages, layouts, server actions, and API routes.
-- `src/components`: shared shell, trainer tabs, console chrome, and reusable UI primitives.
-- `src/lib/auth`: custom member sessions and credential encryption helpers.
-- `src/lib/data`: Supabase clients, date utilities, domain queries, and mutations.
-- `docs`: product/design specs and usability implementation plans.
